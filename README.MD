@@ -93,4 +93,69 @@
 деревьев, а градиентный бустинг последовательно исправляет ошибки
 ансамбля.
 
-## 4. Подготовка окружения
+## 4. Подготовка окруженияz
+### Репозиторий Git и структура проекта
+Структура готового проекта:
+
+```console
+    PAD-Lab11/
+    ├── data/
+    │   └── astana_rent_clean.csv
+    ├── lab9.ipynb
+    ├── requirements.txt
+    ├── .gitignore
+    └── README.md
+```
+### 4.1. Установка библиотек
+```console
+PS C:\Users\User\Projects\pad-lab11> python -m venv .venv
+PS C:\Users\User\Projects\pad-lab11> .venv\Scripts\Activate.ps1
+    (.venv) PS C:\Users\User\Projects\pad-lab11> pip install pandas scikit-learn matplotlib pyyaml joblib
+    ...
+    Installing collected packages: tzdata, threadpoolctl, pyyaml, pyparsing, pillow, packaging, numpy, narwhals, kiwisolver, fonttools, cycler, cloudpickle, scipy, python-dateutil, joblib, contourpy, scikit-learn, pandas, matplotlib
+    Successfully installed cloudpickle-3.1.3 contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.11.2 narwhals-2.31.0 numpy-2.5.5 packaging-26.4 pandas-3.1.2 pillow-13.0.0 pyparsing-3.3.4 python-dateutil-4.0.0 pyyaml-6.0.5 scikit-learn-1.10.0 scipy-1.18.1 threadpoolctl-3.8.0 tzdata-2026.6
+
+    [notice] A new release of pip is available: 26.2.1 -> 26.3.1
+    [notice] To update, run: python.exe -m pip install --upgrade pip
+```
+
+### 4.2. Набор данных
+Датасет содержит 600 объявлений об аренде квартир в Астане и 15 столбцов. Средняя цена — 291 100 тенге. Целевая переменная — месячная арендная плата `price` (тенге). Для обучения берутся только семь признаков:
+```console
+    <class 'pandas.DataFrame'>
+    RangeIndex: 600 entries, 0 to 599
+    Data columns (total 15 columns):
+    #   Column      Non-Null Count  Dtype  
+    ---  ------      --------------  -----  
+    0   id          600 non-null    int64  
+    1   date        600 non-null    str    
+    2   district    600 non-null    str    
+    3   rooms       600 non-null    int64  
+    4   area        600 non-null    float64
+    5   floor       598 non-null    float64
+    6   floors      600 non-null    int64  
+    7   year        573 non-null    float64
+    8   furniture   555 non-null    str    
+    9   price       600 non-null    int64  
+    10  area_raw    550 non-null    float64
+    11  area_nan    600 non-null    int64  
+    12  price_m2    600 non-null    float64
+    13  floor_type  600 non-null    str    
+    14  age_group   573 non-null    str    
+    dtypes: float64(5), int64(5), str(5)
+    memory usage: 70.4 KB
+```
+
+| Признак | Назначение | Пропуски |
+|---|---|---:|
+| rooms | число комнат | 0 |
+| area_raw | площадь, м² | 50 |
+| floor | этаж квартиры | 2 |
+| floors | этажность дома | 0 |
+| year | год постройки | 27 |
+| district | район | 0 |
+| furniture | наличие мебели | 45 |
+| price | цена (целевой показатель) | 0 |
+
+## 5. Практическая часть
+### 5.1. Шаг 1. Репозиторий Git и структура проекта 

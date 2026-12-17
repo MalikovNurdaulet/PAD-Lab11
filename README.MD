@@ -205,3 +205,51 @@ df = pd.read_csv("data/astana_rent_clean.csv")
 *Рисунок 2 — Сравнение фактических и прогнозируемых цен*
 
 </div>
+
+
+### 5.3. Шаг 3. Решающее дерево без ограничений 
+#### 1. Обучение модели
+```python
+from sklearn.tree import DecisionTreeRegressor 
+  
+tree = make_pipeline(make_prep(), DecisionTreeRegressor(random_state=42)) 
+tree.fit(X_train, y_train) 
+dt = tree[-1] 
+```
+
+#### 2. Параметры модели
+
+| Гиперпараметр | Значение | Назначение |
+| :--- | :--- | :--- |
+| max_depth | None | Глубина не ограничена |
+| min_samples_split | 2 | Минимальное количество объектов для разбиения |
+| min_samples_leaf | 1 | Минимальное количество объектов в листе |
+| criterion | squared_error | Критерий разбиения |
+| random_state | 42 | Воспроизводимость результатов |
+
+#### 3. Результаты обучения
+```console
+глубина: 18  листьев: 438
+R2 train: 1.0
+R2 test:  0.651
+```
+| Характеристика | Значение |
+| :--- | ---: |
+| Обучающая выборка | 450 |
+| Глубина дерева | 18 |
+| Количество листьев | 438 |
+| R² Train | 1.000 |
+| R² Test | 0.651 |
+| Разница Train и Test | 0.349 |
+
+#### 4. Оценка качества модели
+```python
+tree_result = evaluate(tree, "Дерево без ограничений")
+
+tree_result
+```
+
+| Модель | R² CV | R² Train | R² Test | MAE Test |
+| :--- | ---: | ---: | ---: | ---: |
+| Linear Regression | 0.846 | 0.856 | 0.815 | 38 921 ₸ |
+| Decision Tree | 0.716 | 1.000 | 0.651 | 52 673 ₸ |

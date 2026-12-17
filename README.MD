@@ -428,3 +428,40 @@ OOB R2: 0.875
 - R² Test увеличился с 0.815 до 0.860;
 - MAE уменьшилась на 4 879 тенге;
 
+### 5.7. Шаг 7. Случайный лес 
+#### 1. Расчёт важности признаков
+```python
+from sklearn.inspection import permutation_importance 
+imp = permutation_importance(forest, X_test, y_test, n_repeats=10, random_state=42, scoring="r2") 
+imp = pd.Series(imp.importances_mean, index=X_test.columns).sort_values()
+```
+| Параметр | Назначение |
+| :--- | :--- |
+| forest | Обученная модель Random Forest |
+| X_test | Тестовые признаки |
+| y_test | Фактическая стоимость аренды |
+| n_repeats | 10 перестановок каждого признака |
+| random_state | Воспроизводимость результатов |
+| scoring | Метрика R² |
+
+#### 2. Результаты расчёта
+| Признак  | Важность |
+| :---  | ---: |
+| area_raw | 0.687 |
+| district | 0.304 |
+| rooms | 0.165 |
+| year | 0.158 |
+| furniture | 0.018 |
+| floor | 0.003 |
+| floors | -0.001 |
+
+<div align="center">
+
+![Важность признаков](assets/output4.png)
+
+</div>
+
+#### 3. Интерпретация
+- Наиболее значимым признаком является `area_raw`
+- Наличие furniture, floor и floors оказывают меньшее влияние на качество прогнозирования 
+

@@ -1,0 +1,17 @@
+{
+  "name": "boosting",
+  "model": "boosting",
+  "params": {
+    "n_estimators": 2000,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "subsample": 0.8,
+    "validation_fraction": 0.2,
+    "n_iter_no_change": 30,
+    "random_state": 42
+  },
+  "r2_cv": 0.88,
+  "r2_test": 0.892,
+  "mae_test": 28129,
+  "seconds": 0.8
+}

@@ -1,0 +1,9 @@
+{
+  "name": "linear",
+  "model": "linear",
+  "params": {},
+  "r2_cv": 0.846,
+  "r2_test": 0.815,
+  "mae_test": 38921,
+  "seconds": 0.1
+}

@@ -1,0 +1,12 @@
+{
+  "name": "tree",
+  "model": "tree",
+  "params": {
+    "max_depth": 5,
+    "random_state": 42
+  },
+  "r2_cv": 0.768,
+  "r2_test": 0.68,
+  "mae_test": 50840,
+  "seconds": 0.0
+}

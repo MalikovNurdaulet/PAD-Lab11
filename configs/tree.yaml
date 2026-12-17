@@ -1,0 +1,11 @@
+name: tree
+model: tree
+
+params:
+  max_depth: 5
+  random_state: 42
+
+data:
+  path: data/astana_rent_clean.csv
+  test_size: 0.25
+  random_state: 42

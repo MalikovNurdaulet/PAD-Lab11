@@ -522,4 +522,26 @@ imp = pd.Series(imp.importances_mean, index=X_test.columns).sort_values()
  ```
 
 ### 5.10. Шаг 10. Эксперименты как классы Python  
-#### Параметры модели
+#### YAML-конфигурации
+| Файл | Модель |
+|---|---|
+| linear.yaml | Линейная регрессия |
+| tree.yaml | Решающее дерево |
+| forest.yaml | Случайный лес |
+| boosting.yaml | Градиентный бустинг |
+
+#### Запуск экспериментов
+
+```console
+(.venv) PS C:\Users\User\Projects\pad-lab11> python -m src.experiment configs/linear.yaml configs/tree.yaml configs/forest.yaml configs/boosting.yaml
+    linear    R2_cv=0.846  R2_test=0.815  MAE=38921
+    tree      R2_cv=0.768  R2_test=0.68  MAE=50840
+    forest    R2_cv=0.864  R2_test=0.86  MAE=34042
+    boosting  R2_cv=0.88  R2_test=0.892  MAE=28129
+```
+#### Сохранение результатов
+- `models/*.joblib` — обученные модели;
+- `reports/*.json` — параметры и метрики моделей.
+
+### 5.11. Шаг 11. Фиксация экспериментов в Git 
+#### YAML-конфигурации

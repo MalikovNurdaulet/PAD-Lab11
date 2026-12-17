@@ -1,0 +1,16 @@
+name: boosting
+model: boosting
+
+params:
+  n_estimators: 2000
+  learning_rate: 0.05
+  max_depth: 3
+  subsample: 0.8
+  validation_fraction: 0.2
+  n_iter_no_change: 30
+  random_state: 42
+
+data:
+  path: data/astana_rent_clean.csv
+  test_size: 0.25
+  random_state: 42

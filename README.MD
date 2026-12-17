@@ -544,4 +544,46 @@ imp = pd.Series(imp.importances_mean, index=X_test.columns).sort_values()
 - `reports/*.json` — параметры и метрики моделей.
 
 ### 5.11. Шаг 11. Фиксация экспериментов в Git 
-#### YAML-конфигурации
+#### Сохранение изменений
+```console
+
+(.venv) PS C:\Users\User\Projects\pad-lab11> git commit -m "ЛР11: класс Experiment и 4 эксперимента"                                                 
+    [main afbe159] ЛР11: класс Experiment и 4 эксперимента
+    10 files changed, 225 insertions(+), 1 deletion(-)
+    create mode 100644 configs/boosting.yaml
+    create mode 100644 configs/forest.yaml
+    create mode 100644 configs/linear.yaml
+    create mode 100644 configs/tree.yaml
+    create mode 100644 reports/boosting.json
+    create mode 100644 reports/forest.json
+    create mode 100644 reports/linear.json
+    create mode 100644 reports/tree.json
+    create mode 100644 src/experiment.py
+(.venv) PS C:\Users\User\Projects\pad-lab11> git tag -a lr9-v1 -m "ЛР9: лучшая модель — boosting"
+(.venv) PS C:\Users\User\Projects\pad-lab11> git log --oneline --decorate 
+    afbe159 (HEAD -> main, tag: lr9-v1) ЛР11: класс Experiment и 4 эксперимента
+    e35fce6 (origin/main) ЛР11: Сравнение качества моделей
+    0e9830f ЛР11: анализ важности признаков
+    3c35f24 ЛР11: случайный лес и OOB-оценка
+    a2e992e ЛР11: интерпретация правил дерева
+    14bf144 ЛР11: подбор оптимальной глубины дерева
+    d824b7e ЛР11: решающее дерево и анализ переобучения
+    f1d1c44 ЛР11: подготовка данных и базовая линейная регрессия
+    610e366 ЛР11: структура проекта и данные
+    304d1ef ЛР11: Начало и Теория
+(.venv) PS C:\Users\User\Projects\pad-lab11> git push -u origin main
+```
+
+### 5.12. Шаг 12. Сводная таблица и прогноз 
+#### Сводная таблица результатов
+| Модель | R² CV | R² Test | MAE, ₸ | seconds |
+|---|---:|---:|---:|---:|
+| **Boosting** | **0.880** | **0.892** | **28 129** | **0.8** |
+| Forest | 0.864 | 0.860 | 34 042 | 1.2 |
+| Linear | 0.846 | 0.815 | 38 921 | 0.1 |
+| Tree | 0.768 | 0.680 | 50 840 | 0.0 |
+#### Прогноз стоимости аренды новой квартиры
+
+двухкомнатная, 60 м², 7-й этаж 16-этажного дома 2018 года, Есиль, с мебелью.  
+**Прогнозируемая стоимость аренды: 405 000 тенге в месяц.**
+

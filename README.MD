@@ -202,8 +202,6 @@ df = pd.read_csv("data/astana_rent_clean.csv")
 
 ![Результаты линейной регрессии](assets/output1.png)
 
-*Рисунок 2 — Сравнение фактических и прогнозируемых цен*
-
 </div>
 
 
@@ -253,3 +251,66 @@ tree_result
 | :--- | ---: | ---: | ---: | ---: |
 | Linear Regression | 0.846 | 0.856 | 0.815 | 38 921 ₸ |
 | Decision Tree | 0.716 | 1.000 | 0.651 | 52 673 ₸ |
+
+
+### 5.4. Шаг 4. Подбор глубины дерева 
+#### 1. Подбор гиперпараметра max_depth
+```python
+import matplotlib.pyplot as plt 
+depths = range(1, 16) 
+cv_scores, train_scores = [], [] 
+for d in depths: 
+    m = make_pipeline(make_prep(), DecisionTreeRegressor(max_depth=d, random_state=42)) 
+    cv_scores.append(cross_val_score(m, X_train, y_train, cv=5, scoring="r2").mean()) 
+    train_scores.append(m.fit(X_train, y_train).score(X_train, y_train)) 
+best_depth = depths[int(np.argmax(cv_scores))] 
+print("лучшая глубина:", best_depth, " R2_cv:", round(max(cv_scores), 3)) 
+```
+**Результат:**
+
+```text
+Лучшая глубина: 5
+R2 CV: 0.768
+```
+#### 2. Результаты подбора глубины
+| max_depth | R² Train | R² CV |
+| ---: | ---: | ---: |
+| 1 | 0.394 | 0.340 |
+| 2 | 0.593 | 0.550 |
+| 3 | 0.750 | 0.671 |
+| 4 | 0.842 | 0.727 |
+| **5** | **0.895** | **0.768** |
+| 6 | 0.938 | 0.753 |
+| 7 | 0.965 | 0.755 |
+| 8 | 0.983 | 0.759 |
+| 9 | 0.991 | 0.751 |
+| 10 | 0.996 | 0.739 |
+| 11 | 0.997 | 0.757 |
+| 12 | 0.998 | 0.743 |
+| 13 | 0.999 | 0.732 |
+| 14 | 1.000 | 0.721 |
+| 15 | 1.000 | 0.726 |
+
+<div align="center">
+
+![Подбор глубины дерева](assets/output2.png)
+
+</div>
+
+#### 3. Обучение оптимизированной модели
+```python
+tree_best = make_pipeline(make_prep(), 
+DecisionTreeRegressor(max_depth=best_depth, random_state=42)) 
+results.append(evaluate(tree, "Дерево без ограничений")) 
+results.append(evaluate(tree_best, f"Дерево, max_depth={best_depth}")) 
+pd.DataFrame(results) 
+```
+**Результат:**
+| Модель | R² CV | R² Test | MAE Test |
+| :--- | ---: | ---: | ---: |
+| Линейная регрессия | 0.846 | 0.815 | 38 921 ₸ |
+| Дерево без ограничений | 0.716 | 0.651 | 52 673 ₸ |
+| Дерево, max_depth=5 | 0.768 | 0.680 | 50 840 ₸ |
+
+Ограничение позволило снизить уменьшить переобучение.
+Оптимальная глубина составила 5, и R² на кросс-валидации 0.768.

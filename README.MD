@@ -2,7 +2,7 @@
 
 # 🌐 Лабораторная работа № 11
 
-### Веб-сервис для модели машинного обучения: Pydantic и FastAPI
+### Решающие деревья и ансамбли: случайный лес и градиентный бустинг  
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -14,8 +14,7 @@
 **Тема:** Воспроизводимый ML-проект в Git  
 **Специальность:** Прикладная статистика и Data Science  
 **Проверил(а):** Тихонова О. А.  
-**Репозиторий:** [MalikovNurdaulet/PAD-Lab11](https://github.com/MalikovNurdaulet/VOT-Lab11)  
-**Ветка:** [MalikovNurdaulet/PAD-Lab11/Lab11-fastapi-service](https://github.com/MalikovNurdaulet/VOT-Lab11/tree/lab11-fastapi-service)
+**Репозиторий:** [MalikovNurdaulet/PAD-Lab11](https://github.com/MalikovNurdaulet/PAD-Lab11)  
 </div>
 
 
